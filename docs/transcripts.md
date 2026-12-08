@@ -45,6 +45,7 @@ A Transcript is a sequence of steps. A `server:` or `call:` line starts a new on
 | `client: <hex bytes>` | bytes the Core must send during the step; several lines add up |
 | `event: data "<text>"` | a Data Event |
 | `event: option <side> <option> on\|off` | an OptionChanged Event |
+| `event: refused <side> <option>` | an OptionRefused Event: the peer refused our request |
 | `event: command <command>` | a Command Event |
 | `event: subnegotiation <option> <hex bytes>` | a Subnegotiation Event |
 | `event: warning malformed <option> <hex byte>` | a malformed-subnegotiation Warning |

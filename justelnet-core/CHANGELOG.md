@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `Event::OptionRefused`: the peer refused an option we asked for (our WILL answered with DONT, or our DO with WONT). Before, a refusal changed no visible state and queued no Event.
+
 ## [0.1.1] - 2026-12-08
 
 ### Added

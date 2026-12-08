@@ -32,7 +32,7 @@ While the peer's BINARY may be on — on, or asked off with the peer's WONT not 
 
 ### Data and other Events keep their order
 
-Received data is held in `Core::data` until the Core queues another Event or the `receive` call ends, then queued as one Data Event ahead of it (`Core::flush_data`, called from `changed`, `warn`, `command` and `subnegotiated`). Data before a negotiation therefore comes out before its OptionChanged, and data after it comes out after. How many Data Events one stream makes depends on how it was chunked; see [no empty Data Event](no-empty-data-event.md) for what the caller can rely on.
+Received data is held in `Core::data` until the Core queues another Event or the `receive` call ends, then queued as one Data Event ahead of it (`Core::flush_data`, called from `changed`, `refused`, `warn`, `command` and `subnegotiated`). Data before a negotiation therefore comes out before its OptionChanged, and data after it comes out after. How many Data Events one stream makes depends on how it was chunked; see [no empty Data Event](no-empty-data-event.md) for what the caller can rely on.
 
 ### Input bounds
 

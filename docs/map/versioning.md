@@ -24,7 +24,7 @@ In-page links such as `#versioning` work on crates.io as on GitHub: crates.io re
 
 ### What is breaking
 
-Public enums are `#[non_exhaustive]`, and configuration such as the Option policy has private fields and is built with a builder or `Default`. Adding an Event, a Command, an error kind or a setting is therefore a minor release, and a `match` on these needs a `_` arm. The marking is on the enums, not on their variants, so a new field in a variant is breaking; every public variant's fields are exhaustive (checked 2026-10-12, and again at `9a09008`), and `Event::OptionChanged` is named as the deliberate case ([option negotiation](option-negotiation.md)). Auto traits are surface too: `Expect` keeps `Send + Sync` ([session log](session-log.md)).
+Public enums are `#[non_exhaustive]`, and configuration such as the Option policy has private fields and is built with a builder or `Default`. Adding an Event, a Command, an error kind or a setting is therefore a minor release, and a `match` on these needs a `_` arm. The marking is on the enums, not on their variants, so a new field in a variant is breaking; every public variant's fields are exhaustive (checked 2026-10-12, and again at `9a09008`), and `Event::OptionChanged` and `Event::OptionRefused` are named as the deliberate cases ([option negotiation](option-negotiation.md)). Auto traits are surface too: `Expect` keeps `Send + Sync` ([session log](session-log.md)).
 
 ### Before 1.0
 
