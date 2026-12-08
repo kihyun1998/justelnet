@@ -1,6 +1,6 @@
 [package]
 name = "justelnet-core"
-version = "0.1.1"
+version = "0.1.2"
 description = "Sans-IO Telnet protocol core: bytes in, events and outgoing bytes out."
 edition.workspace = true
 rust-version.workspace = true
