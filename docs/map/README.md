@@ -8,7 +8,7 @@ justelnet's linked note graph. It answers the two questions that gate a change:
 - **If I touch this, what else moves?** Open the territory, read `## Blast radius` — a checklist; an item with nothing to do is a correct outcome — then follow `## Cross-cutting invariants`.
 - **What decision is this shape derived from?** Read `## Governing decisions`, then the dated "maintainer's call" lines in `## Design model`. A **None.** under a heading is itself the answer.
 
-A comment's why, trap and measured value go to a note here (CLAUDE.md, "Comments").
+A comment's why, trap and measured value go to a note here (AGENTS.md, "Comments").
 
 ## The system in one paragraph
 
