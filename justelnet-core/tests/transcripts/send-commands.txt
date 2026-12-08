@@ -19,3 +19,5 @@ call: command GA
 client: ff f9
 call: command DM
 client: ff f2
+call: command SUSP
+client: ff ed

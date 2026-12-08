@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `Command::Suspend`: `send_command` sends `IAC SUSP` (237, RFC 1184). A peer's `IAC SUSP` is still dropped with an `UnknownCommand` Warning.
+
 ## [0.1.0] - 2026-10-12
 
 ### Added

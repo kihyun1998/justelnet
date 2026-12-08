@@ -16,7 +16,7 @@ From the source and the issues; no record states these rules.
 
 ### What comes out of the bytes after IAC
 
-`IAC IAC` becomes a single 255 data byte, `IAC WILL/WONT/DO/DONT x` goes to option negotiation, and `IAC SB` to subnegotiation (`Core::command`). The nine commands NOP, DM, BRK, IP, AO, AYT, EC, EL and GA (241–249, `Command::from_code`) each become a Command Event in place among the data. Any other byte after IAC (SE outside a subnegotiation, or anything below 240, EOR, ABORT, SUSP and EOF included, whose options the Core refuses) is dropped with an `UnknownCommand` Warning. No Telnet control byte reaches Data.
+`IAC IAC` becomes a single 255 data byte, `IAC WILL/WONT/DO/DONT x` goes to option negotiation, and `IAC SB` to subnegotiation (`Core::command`). The nine commands NOP, DM, BRK, IP, AO, AYT, EC, EL and GA (241–249, `Command::from_code`) each become a Command Event in place among the data. Any other byte after IAC (SE outside a subnegotiation, or anything below 240, EOR, ABORT, SUSP and EOF included, whose options the Core refuses) is dropped with an `UnknownCommand` Warning. No Telnet control byte reaches Data. `Command::Suspend` exists for sending only (#97): `from_code` does not map 237, so a peer's SUSP still warns. RFC 1184 lets a receiver without the function ignore it (§2.5, §5.7), and a client has no process to suspend.
 
 Warning on those bytes is the maintainer's call, made on 2026-09-29 over dropping them silently or warning on a stray SE only.
 

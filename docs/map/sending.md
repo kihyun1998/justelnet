@@ -24,7 +24,7 @@ While BINARY is on on our side (`is_enabled(BINARY, Local)`), `send_data` transl
 
 ### Commands
 
-`send_command` sends IAC and the command's own code, nothing else: Break is never sent as IP or the other way round (some devices treat them differently; Cisco has a knob to turn IP into a line BREAK). One `Command` type serves both directions, so GA and DM can be sent too. A DM sent this way carries no TCP urgent mark, which only the Driver could add, and does not. The single type is the maintainer's call, made on 2026-09-29 over a separate send-only type without GA and DM.
+`send_command` sends IAC and the command's own code, nothing else: Break is never sent as IP or the other way round (some devices treat them differently; Cisco has a knob to turn IP into a line BREAK). One `Command` type serves both directions, so GA and DM can be sent too. `Suspend` (SUSP, 237, RFC 1184) is the one only sent: a client maps a key to it, as PuTTY's "Keyboard sends Telnet special commands" maps Ctrl+Z, and a peer's SUSP stays an `UnknownCommand` Warning ([receive parsing](receive-parsing.md), #97). A DM sent this way carries no TCP urgent mark, which only the Driver could add, and does not. The single type is the maintainer's call, made on 2026-09-29 over a separate send-only type without GA and DM.
 
 ### Input bounds
 
