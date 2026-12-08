@@ -140,6 +140,7 @@ fn command_text(command: Command) -> String {
         Command::EraseCharacter => "EC",
         Command::EraseLine => "EL",
         Command::GoAhead => "GA",
+        Command::Suspend => "SUSP",
         other => return format!("{other:?}"),
     };
     name.to_owned()
@@ -393,6 +394,7 @@ fn command_named(s: &str, at: &str) -> Command {
         "EC" => Command::EraseCharacter,
         "EL" => Command::EraseLine,
         "GA" => Command::GoAhead,
+        "SUSP" => Command::Suspend,
         other => panic!("{at}: unknown command `{other}`"),
     }
 }

@@ -98,6 +98,9 @@ pub enum Command {
     EraseLine,
     /// GA, 249.
     GoAhead,
+    /// SUSP, 237 (RFC 1184). Only sent: a peer's `IAC SUSP` is dropped with an
+    /// [`Warning::UnknownCommand`], never reported as this Command.
+    Suspend,
 }
 
 impl Command {
@@ -113,6 +116,7 @@ impl Command {
             Command::EraseCharacter => 247,
             Command::EraseLine => 248,
             Command::GoAhead => 249,
+            Command::Suspend => 237,
         }
     }
 

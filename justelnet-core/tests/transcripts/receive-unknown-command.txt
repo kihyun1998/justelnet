@@ -12,3 +12,8 @@ server: ff ef ff 41 63
 event: warning unknown-command ef
 event: warning unknown-command 41
 event: data "c"
+
+# SUSP (237) is only sent (RFC 1184): a peer's is not a command the Core reports.
+server: ff ed 64
+event: warning unknown-command ed
+event: data "d"

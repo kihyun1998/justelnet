@@ -60,7 +60,7 @@ The `client:` bytes and the Events of a step must match exactly, in order. Adjac
 - **Hex bytes**: two-digit hex separated by spaces, `ff fd 18`. `xx*N` is the byte `xx` repeated N times.
 - **A side**: `local` (this end) or `remote` (the peer).
 - **An option**: `BINARY`, `ECHO`, `SGA`, `STATUS`, `TM`, `TTYPE`, `NAWS`, `TSPEED`, `LFLOW`, `LINEMODE`, `XDISPLOC`, `OLD-ENVIRON`, `NEW-ENVIRON`, `COM-PORT`, or any option's code as two-digit hex.
-- **A command**: `NOP`, `DM`, `BRK`, `IP`, `AO`, `AYT`, `EC`, `EL`, `GA`.
+- **A command**: `NOP`, `DM`, `BRK`, `IP`, `AO`, `AYT`, `EC`, `EL`, `GA`, and `SUSP`, which the Core only sends (`call: command SUSP`).
 - **Text**: in double quotes, with the escapes `\r`, `\n`, `\\`, `\"` and `\xNN`.
 
 ## From a capture to a Transcript
