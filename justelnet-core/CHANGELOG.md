@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-08
+
 ### Added
 
 - `Command::Suspend`: `send_command` sends `IAC SUSP` (237, RFC 1184). A peer's `IAC SUSP` is still dropped with an `UnknownCommand` Warning.
@@ -17,5 +19,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release: Sans-IO Telnet protocol core: bytes in, events and outgoing bytes out.
 
-[Unreleased]: https://github.com/kihyun1998/justelnet/compare/justelnet-core-v0.1.0...HEAD
+[Unreleased]: https://github.com/kihyun1998/justelnet/compare/justelnet-core-v0.1.1...HEAD
+[0.1.1]: https://github.com/kihyun1998/justelnet/compare/justelnet-core-v0.1.0...justelnet-core-v0.1.1
 [0.1.0]: https://github.com/kihyun1998/justelnet/releases/tag/justelnet-core-v0.1.0
