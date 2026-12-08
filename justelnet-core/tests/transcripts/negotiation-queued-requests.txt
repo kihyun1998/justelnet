@@ -39,13 +39,16 @@ client: ff fd 03
 server: ff fb 03
 event: option remote SGA on
 
-# The peer refuses a request: the option stays off, nothing is sent.
+# The peer refuses a request: the option stays off, nothing is sent, and the
+# refusal is reported.
 call: enable local TTYPE
 client: ff fb 18
 
 server: ff fe 18
+event: refused local TTYPE
 
-# Refused while a disable is queued: already where the queue was going.
+# Refused while a disable is queued: already where the queue was going, so no
+# refusal is reported.
 call: enable remote BINARY
 client: ff fd 00
 

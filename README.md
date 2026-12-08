@@ -136,8 +136,9 @@ policy has private fields and is built with a builder or `Default`. Adding an
 Event, a Command, an error kind or a setting is therefore a minor release, and a
 `match` on these needs a `_` arm. The marking is on the enums, not on their
 variants, so adding a field to an existing variant is a breaking change; for
-`Event::OptionChanged` that is deliberate, since `option`, `side` and `enabled`
-are a closed set and a pattern may name them all.
+`Event::OptionChanged` and `Event::OptionRefused` that is deliberate, since their
+fields (`option`, `side`, and `enabled`) are a closed set and a pattern may
+name them all.
 
 ### Before 1.0
 

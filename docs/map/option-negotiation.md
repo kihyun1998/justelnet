@@ -2,7 +2,7 @@
 
 ## What it is
 
-How the Core agrees with the peer on which options are on, on each side: RFC 1143's Q method for all 256 option codes, on our side (`Side::Local`, WILL/WONT from us) and the peer's (`Side::Remote`, DO/DONT from us). It answers the peer from the [Option policy](option-policy.md) without asking the caller, takes the caller's runtime requests, opens the connection (active or passive start), and reports every change as an OptionChanged Event.
+How the Core agrees with the peer on which options are on, on each side: RFC 1143's Q method for all 256 option codes, on our side (`Side::Local`, WILL/WONT from us) and the peer's (`Side::Remote`, DO/DONT from us). It answers the peer from the [Option policy](option-policy.md) without asking the caller, takes the caller's runtime requests, opens the connection (active or passive start), and reports every change as an OptionChanged Event and every refusal of a request of ours as an OptionRefused Event.
 
 ## Governing decisions
 
@@ -26,6 +26,10 @@ An option counts as on only in RFC 1143's `YES` state. `Core::is_enabled` and Op
 ### The receive tables
 
 `Core::received` is RFC 1143's receive table for both sides, one `match` over (enable, `Q`, `opposite`). In state `NO`, a WILL/DO is agreed to if the policy accepts the option and refused otherwise (RFC 1123 §3.2.1). A NAWS turning on on our side sends the window size right after the WILL ([subnegotiation](subnegotiation.md)).
+
+### A refused request is reported
+
+When the peer answers our WILL with DONT, or our DO with WONT, and nothing is queued (RFC 1143's `WANTYES`, `EMPTY` → `NO`), `received` queues an OptionRefused Event (`Core::refused`), for a request from the start and from `request_enable` alike (#100). The option never reached `YES`, so no OptionChanged comes, and `is_enabled` cannot tell a refused request from one still waiting. A client needs the moment itself: PuTTY offers OLD-ENVIRON when the server refuses NEW-ENVIRON (`refused_option` in `telnet.c`). With a disable queued (`WANTYES`, `OPPOSITE`), the refusal is where the caller's last request was going, so nothing is reported; a WONT/DONT for an option already off, or after agreement, is not a refusal of a request (an OptionChanged to off in the second case).
 
 ### Passive start follows PuTTY, with the policy's list
 
@@ -55,7 +59,7 @@ After `request_disable` completes, the option is back in `NO`, and a later WILL/
 
 ### OptionChanged is not `#[non_exhaustive]`
 
-`Event` is non-exhaustive, but its `OptionChanged` variant is not, so adding a field to it would break callers' patterns. Marking it would stop code outside the crate, including the Transcript runner, from constructing the Event it compares against. The maintainer chose to leave it unmarked on 2026-09-29, judging that option, side and on/off are a closed set. The README's Versioning section names it as the deliberate case ([versioning](versioning.md)).
+`Event` is non-exhaustive, but its `OptionChanged` variant is not, so adding a field to it would break callers' patterns. Marking it would stop code outside the crate, including the Transcript runner, from constructing the Event it compares against. The maintainer chose to leave it unmarked on 2026-09-29, judging that option, side and on/off are a closed set. `OptionRefused` (#100) is left unmarked for the same reason: option and side. The README's Versioning section names both as the deliberate cases ([versioning](versioning.md)).
 
 ### Input bounds
 
@@ -63,17 +67,17 @@ State is two fixed arrays of 256 entries (`Options`); a peer cannot grow it. Eac
 
 ## Code
 
-- `justelnet-core/src/lib.rs` — `Q`, `OptionState`, `Options`, `Core::received`, `Core::request_enable`, `Core::request_disable`, `Core::start`, `Core::with_policy`, `Core::is_enabled`, `Core::live`, `Core::send`, `Core::changed`, `Start`, `Side`, `TelnetOption`, `Warning::NoncompliantAnswer`, `Event::OptionChanged`
+- `justelnet-core/src/lib.rs` — `Q`, `OptionState`, `Options`, `Core::received`, `Core::request_enable`, `Core::request_disable`, `Core::start`, `Core::with_policy`, `Core::is_enabled`, `Core::live`, `Core::send`, `Core::changed`, `Core::refused`, `Start`, `Side`, `TelnetOption`, `Warning::NoncompliantAnswer`, `Event::OptionChanged`, `Event::OptionRefused`
 
 ## Reference behaviour
 
 - RFC 1143 (Q method), RFC 854, RFC 1123 §3.2.1 — binding per [thegraph](../agents/thegraph.md).
-- PuTTY `telnet.c` (`option_side_effects`, `activated`, `REALLY_INACTIVE`) and libtelnet (`EPROTOCOL`), read raw.
+- PuTTY `telnet.c` (`option_side_effects`, `activated`, `refused_option`, `REALLY_INACTIVE`) and libtelnet (`EPROTOCOL`), read raw.
 - [Target research](../research/target-options-quirks.md): Unix telnetd's two blocking phases, gensio acknowledging a WONT already in effect.
 
 ## Cross-cutting invariants
 
-- [Every Event has a Transcript spelling](every-event-has-a-transcript-spelling.md) — OptionChanged and NoncompliantAnswer.
+- [Every Event has a Transcript spelling](every-event-has-a-transcript-spelling.md) — OptionChanged, OptionRefused and NoncompliantAnswer.
 
 ## Blast radius
 

@@ -22,7 +22,7 @@ What a tool can see: `cargo test -p justelnet-core --test transcript_format`. It
 
 - [Transcript replay](transcript-replay.md) — `justelnet-core/tests/common/mod.rs — event_text, option_text, command_text, side_text, event, option_named, command_named`; `justelnet-core/tests/transcript_format.rs — every_byte_option_and_command_round_trips`; `docs/transcripts.md`.
 - [Receive parsing](receive-parsing.md) — `Command`, `Warning::UnknownCommand`, `Event::Data`, `Event::Command`.
-- [Option negotiation](option-negotiation.md) — `Event::OptionChanged`, `Warning::NoncompliantAnswer`, `TelnetOption`'s constants, `Side`.
+- [Option negotiation](option-negotiation.md) — `Event::OptionChanged`, `Event::OptionRefused`, `Warning::NoncompliantAnswer`, `TelnetOption`'s constants, `Side`.
 - [Subnegotiation](subnegotiation.md) — `Event::Subnegotiation`, `Warning::MalformedSubnegotiation`, `Warning::SubnegotiationTruncated`, `Error`.
 - [Sending](sending.md) — `Command` for `call: command`.
 

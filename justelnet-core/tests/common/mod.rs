@@ -161,6 +161,9 @@ fn event_text(e: &Event) -> String {
             option_text(*option),
             if *enabled { "on" } else { "off" }
         ),
+        Event::OptionRefused { option, side } => {
+            format!("refused {} {}", side_text(*side), option_text(*option))
+        }
         Event::Command(command) => format!("command {}", command_text(*command)),
         Event::Subnegotiation { option, data } => {
             format!("subnegotiation {} {}", option_text(*option), hex_text(data))
@@ -465,6 +468,10 @@ fn event(s: &str, at: &str) -> Event {
                 side,
                 enabled,
             }
+        }
+        "refused" => {
+            let (side, option) = side_option(arg.trim(), at);
+            Event::OptionRefused { option, side }
         }
         "command" => Event::Command(command_named(arg.trim(), at)),
         "subnegotiation" => {

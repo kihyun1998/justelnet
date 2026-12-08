@@ -11,5 +11,9 @@ event: option remote ECHO on
 event: option local BINARY on
 event: option remote BINARY on
 
-# gensio's refusals of NAWS, TTYPE and NEW-ENVIRON leave them off, unanswered.
+# gensio's refusals of NAWS, TTYPE and NEW-ENVIRON leave them off, unanswered,
+# each reported.
 server: ff fe 1f ff fe 18 ff fe 27
+event: refused local NAWS
+event: refused local TTYPE
+event: refused local NEW-ENVIRON

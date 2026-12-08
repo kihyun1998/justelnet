@@ -21,7 +21,10 @@ client: ff fb 1f ff fb 27 ff fd 01 ff fb 03 ff fd 03
 server: ff fb 03
 event: option remote SGA on
 
-# A request the peer refuses stays refused: later changes do not ask again.
+# A request the peer refuses is reported and stays refused: later changes do
+# not ask again.
 server: ff fe 1f ff fe 27
+event: refused local NAWS
+event: refused local NEW-ENVIRON
 server: ff fb 01
 event: option remote ECHO on

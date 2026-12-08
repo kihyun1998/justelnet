@@ -30,6 +30,14 @@ pub enum Event {
         /// Whether it is now on.
         enabled: bool,
     },
+    /// The peer refused an option we asked for: our WILL answered with DONT,
+    /// or our DO with WONT. The option stays off, so no OptionChanged comes.
+    OptionRefused {
+        /// The option.
+        option: TelnetOption,
+        /// The side we asked for it on.
+        side: Side,
+    },
     /// The peer sent a Telnet command.
     Command(Command),
     /// A subnegotiation for a Passthrough option, its body as received with
@@ -820,7 +828,11 @@ impl Core {
             (false, Q::WantNo, true) => (Q::WantYes, Some(true), None),
             (false, Q::WantYes, _) => (Q::No, None, None),
         };
+        let refused = !enable && st.q == Q::WantYes && !st.opposite;
         *self.state(option, side) = OptionState { q, opposite: false };
+        if refused {
+            self.refused(option, side);
+        }
         if let Some(enable) = send {
             self.send(option, side, enable);
         }
@@ -1016,6 +1028,11 @@ impl Core {
     }
 
     /// Queues an OptionChanged Event after any data received before it.
+    fn refused(&mut self, option: TelnetOption, side: Side) {
+        self.flush_data();
+        self.events.push_back(Event::OptionRefused { option, side });
+    }
+
     fn changed(&mut self, option: TelnetOption, side: Side, enabled: bool) {
         self.flush_data();
         self.events.push_back(Event::OptionChanged {
